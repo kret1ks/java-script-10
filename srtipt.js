@@ -66,3 +66,35 @@ console.log(calculate(10, 5, subtract)); // Повинно показати 5
 console.log(calculate(10, 5, multiply)); // Повинно показати 50
 console.log(calculate(10, 5, divide));   // Повинно показати 2
 console.log(calculate(10, 0, divide));   // Повинно показати помилку
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Створіть функцію, яка повторює певну дію задану кількість разів, використовуючи колбек-функцію для генерації повідомлень.
+
+
+
+const repeatMessage = (times, messageCreator) => {
+ for(let i = 0; i < times; i += 1){
+    messageCreator(i)
+ }
+}
+
+const sayHello  = (i) => {
+    console.log("HELLO WORLD" + i);   
+}
+repeatMessage(3, sayHello);
+
+
