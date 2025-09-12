@@ -88,7 +88,7 @@ console.log(calculate(10, 0, divide));   // Повинно показати по
 
 const repeatMessage = (times, messageCreator) => {
  for(let i = 0; i < times; i += 1){
-    messageCreator(i)
+    messageCreator(i + 1)
  }
 }
 
@@ -96,5 +96,50 @@ const sayHello  = (i) => {
     console.log("HELLO WORLD" + i);   
 }
 repeatMessage(3, sayHello);
+
+
+
+
+// Створіть власну функцію обробки списку фільмів, яка може застосовувати різні дії до кожного фільму у колекції.
+
+const processMovies = (movies, callback) => {
+  for(let i = 0; i < movies.length; i += 1){
+    callback(movies[i], i)
+  }
+}
+
+//виводить всі назви фільму
+function showTitle(movie, index){
+    console.log(index + 1 + ". " + movie);
+}
+//виводить кількість букв у слвоі
+function showTitleLenght(movie, index){
+    console.log(movie + "має" + movie.length + " букв");
+}
+
+
+//пишить все з великої букви
+function showUpperCase(movie, index){
+    console.log(movie.toUpperCase());
+}
+
+const movies = ["Shrek", "Avatar", "Frozen"];
+
+console.log("назви");
+processMovies(movies, showTitle);
+
+console.log("довжина назв");
+processMovies(movies, showTitleLenght);
+
+console.log("великі літери");
+processMovies(movies, showUpperCase);
+
+
+
+
+
+
+
+
 
 
